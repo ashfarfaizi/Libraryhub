@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="floating-shapes shape1"></div>
+        <div class="floating-shapes shape2"></div>
+        <div class="floating-shapes shape3"></div>
+    </div>
+
+    <!-- Java Backend Info -->
+    <div class="java-backend-info">
+        <h4>🔧 Backend Architecture</h4>
+        <div>☕ Java OOP Implementation</div>
+        <div>🗄️ MySQL Database Connected</div>
+        <div>🔐 IAM & Security Policies</div>
+        <div>📊 Real-time Data Sync</div>
+        <div>⚡ Status: <span style="color: #00ff41;">ONLINE</span></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>📚 Library Management System</h1>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Navigation -->
+        <div class="nav-container">
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="showSection('books')">📖 Books</button>
+                <button class="nav-btn" onclick="showSection('members')">👥 Members</button>
+                <button class="nav-btn" onclick="showSection('transactions')">📋 Transactions</button>
+                <button class="nav-btn" onclick="showSection('reports')">📊 Reports</button>
+            </div>
+        </div>
+
+        <!-- Books Section -->
+        <div id="books" class="section active">
+            <div class="cards-container">
+                <div class="card">
+                    <h3>🆕 Add New Book</h3>
+                    <form onsubmit="addBook(event)">
+                        <div class="form-group">
+                            <label>Book Title</label>
+                            <input type="text" id="bookTitle" class="form-input" placeholder="Enter book title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Author</label>
+                            <input type="text" id="bookAuthor" class="form-input" placeholder="Enter author name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ISBN</label>
+                            <input type="text" id="bookISBN" class="form-input" placeholder="Enter ISBN number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="bookCategory" class="form-input" required>
+                                <option value="">Select Category</option>
+                                <option value="Fiction">Fiction</option>
+                                <option value="Non-Fiction">Non-Fiction</option>
+                                <option value="Science">Science</option>
+                                <option value="Technology">Technology</option>
+                                <option value="History">History</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Add Book</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>🔍 Search Books</h3>
+                    <div class="form-group">
+                        <label>Search Books</label>
+                        <input type="text" id="searchBooks" class="form-input" placeholder="Search by title, author, or ISBN" oninput="searchBooks()">
+                    </div>
+                    <div id="bookResults"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📚 Book Inventory</h3>
+                <table class="data-table" id="booksTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="booksTableBody">
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Members Section -->
+        <div id="members" class="section">
+            <div class="cards-container">
+                <div class="card">
+                    <h3>👤 Add New Member</h3>
+                    <form onsubmit="addMember(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="memberName" class="form-input" placeholder="Enter full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="memberEmail" class="form-input" placeholder="Enter email address" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="memberPhone" class="form-input" placeholder="Enter phone number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea id="memberAddress" class="form-input" placeholder="Enter address" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Add Member</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>🔍 Search Members</h3>
+                    <div class="form-group">
+                        <label>Search Members</label>
+                        <input type="text" id="searchMembers" class="form-input" placeholder="Search by name, email, or phone" oninput="searchMembers()">
+                    </div>
+                    <div id="memberResults"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>👥 Member Directory</h3>
+                <table class="data-table" id="membersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Books Issued</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="membersTableBody">
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Transactions Section -->
+        <div id="transactions" class="section">
+            <div class="cards-container">
+                <div class="card">
+                    <h3>📤 Issue Book</h3>
+                    <form onsubmit="issueBook(event)">
+                        <div class="form-group">
+                            <label>Select Member</label>
+                            <select id="issueMember" class="form-input" required>
+                                <option value="">Select Member</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Book</label>
+                            <select id="issueBook" class="form-input" required>
+                                <option value="">Select Book</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Due Date</label>
+                            <input type="date" id="dueDate" class="form-input" required>
+                        </div>
+                        <button type="submit" class="btn">Issue Book</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>📥 Return Book</h3>
+                    <form onsubmit="returnBook(event)">
+                        <div class="form-group">
+                            <label>Transaction ID</label>
+                            <input type="text" id="returnTransactionId" class="form-input" placeholder="Enter transaction ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Return Date</label>
+                            <input type="date" id="returnDate" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Condition</label>
+                            <select id="bookCondition" class="form-input" required>
+                                <option value="Good">Good</option>
+                                <option value="Fair">Fair</option>
+                                <option value="Damaged">Damaged</option>
+                                <option value="Lost">Lost</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Return Book</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📋 Transaction History</h3>
+                <table class="data-table" id="transactionsTable">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Member</th>
+                            <th>Book</th>
+                            <th>Issue Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                            <th>Status</th>
+                            <th>Fine</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reports" class="section">
+            <div class="cards-container">
+                <div class="card">
+                    <h3>📊 Library Statistics</h3>
+                    <div id="libraryStats">
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 10px; text-align: center;">
+                                <h4 style="color: #54a0ff;">Total Books</h4>
+                                <p style="font-size: 2rem; color: white;" id="totalBooks">0</p>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 10px; text-align: center;">
+                                <h4 style="color: #5f27cd;">Total Members</h4>
+                                <p style="font-size: 2rem; color: white;" id="totalMembers">0</p>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 10px; text-align: center;">
+                                <h4 style="color: #00d2d3;">Books Issued</h4>
+                                <p style="font-size: 2rem; color: white;" id="booksIssued">0</p>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 1rem; border-radius: 10px; text-align: center;">
+                                <h4 style="color: #ff9ff3;">Overdue Books</h4>
+                                <p style="font-size: 2rem; color: white;" id="overdueBooks">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🏆 Popular Books</h3>
+                    <div id="popularBooks">
+                        <!-- Popular books will be dynamically inserted -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>⚠️ Overdue Books</h3>
+                <table class="data-table" id="overdueTable">
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Book</th>
+                            <th>Due Date</th>
+                            <th>Days Overdue</th>
+                            <th>Fine Amount</th>
+                            <th>Contact</th>
+                        </tr>
+                    </thead>
+                    <tbody id="overdueTableBody">
+                        <!-- Dynamic content will be inserted here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "library-management-system",
+  "version": "1.0.0",
+  "description": "A modern Library Management System with Java backend and HTML/CSS/JS frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "library",
+    "management",
+    "system",
+    "java",
+    "mysql",
+    "frontend",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "Library Hub Team",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
